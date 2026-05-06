@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  back_end:
+    volumes:
+      - .:/opt/streamnow
+    build: .
+    image: streamnow
+    container_name: streamnow_backend
+    ports:
+      - "8000:8000"
+    depends_on: ["db"]
+
+  db:
+    image: postgres:15
+    container_name: streamnow_database
+    restart: always
+    volumes:
+      - ./database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: streamnow_db
+      POSTGRES_USER: stream_user
+      POSTGRES_PASSWORD: Stream2024!
+    ports:
+      - 5433:5432
+
+  adminer:
+    container_name: streamnow_adminer
+    image: adminer:4.8.0
+    restart: always
+    ports:
+      - 8080:8080
+    depends_on: ["db"]
